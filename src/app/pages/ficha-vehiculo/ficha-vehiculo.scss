@@ -1,0 +1,105 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Bloque volver: enlace para regresar al catálogo
+.volver {
+  display: inline-block;
+  margin-bottom: $espacio-l;
+  font-weight: 700;
+}
+
+// Bloque ficha (ficha técnica del vehículo)
+.ficha {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $espacio-l;
+
+  @include desde($bp-tablet) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  &__cabecera {
+    @include desde($bp-tablet) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__categoria {
+    font-size: $texto-s;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: $color-cuero;
+  }
+
+  &__titulo {
+    margin: $espacio-s 0;
+  }
+
+  &__descripcion {
+    max-width: 60ch;
+    font-size: $texto-l;
+    color: $color-tinta-suave;
+  }
+
+  &__imagen {
+    width: 100%;
+    border: 4px solid $color-cromo;
+    border-radius: $radio-grande;
+    box-shadow: $sombra;
+  }
+
+  &__bloque {
+    padding: $espacio-l;
+    background-color: $color-papel;
+    border-top: 5px solid $color-burdeos;
+    border-radius: $radio;
+    box-shadow: $sombra;
+  }
+
+  &__subtitulo {
+    margin-bottom: $espacio-m;
+    font-size: $texto-xl;
+  }
+
+  &__datos {
+    display: grid;
+    grid-template-columns: 1fr;
+    margin: 0;
+
+    @include desde($bp-movil) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &__dato {
+    padding: $espacio-s 0;
+    border-bottom: 1px dashed $color-cuero-claro;
+  }
+
+  &__nombre {
+    font-size: $texto-xs;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: $color-tinta-suave;
+  }
+
+  &__valor {
+    margin: 0;
+    font-family: $fuente-titulos;
+    font-variant-numeric: lining-nums;
+    font-size: $texto-l;
+    color: $color-verde-oscuro;
+  }
+
+  &__historial {
+    display: flex;
+    flex-direction: column;
+    gap: $espacio-s;
+    padding-left: $espacio-l;
+  }
+
+  &__hecho::marker {
+    color: $color-burdeos;
+  }
+}

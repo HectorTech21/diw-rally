@@ -60,6 +60,19 @@
     }
   }
 
+  // Variante clara para usar sobre fondos oscuros
+  &--claro {
+    color: $color-verde-oscuro;
+    background-color: $color-crema;
+    border-color: $color-crema;
+
+    &:hover {
+      color: $color-verde-oscuro;
+      background-color: $color-cromo;
+      border-color: $color-cromo;
+    }
+  }
+
   &--pequeno {
     padding: $espacio-xs $espacio-m;
     font-size: $texto-s;

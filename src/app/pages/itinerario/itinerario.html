@@ -1,4 +1,54 @@
-<section class="pagina">
-  <h1 class="pagina__titulo">Itinerario y programa</h1>
-  <p class="pagina__intro">Horarios de la jornada y etapas de la ruta.</p>
-</section>
+<div class="pagina">
+  <h1 class="pagina__titulo">Itinerario y programa oficial</h1>
+  <p class="pagina__intro">
+    Sábado 24 de abril de 2027. Un recorrido circular de 151 km con salida y llegada en Segovia,
+    pasando por la sierra de Guadarrama.
+  </p>
+
+  <!-- Cronograma de la jornada -->
+  <section class="seccion" aria-labelledby="titulo-programa">
+    <h2 id="titulo-programa" class="seccion__titulo">Programa de la jornada</h2>
+    <ol class="cronograma">
+      @for (punto of programa; track punto.hora) {
+        <li class="cronograma__punto">
+          <time class="cronograma__hora" [attr.datetime]="punto.hora">{{ punto.hora }}</time>
+          <div class="cronograma__info">
+            <h3 class="cronograma__actividad">{{ punto.actividad }}</h3>
+            <p class="cronograma__detalle">{{ punto.detalle }}</p>
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <!-- Mapa y etapas de la ruta -->
+  <section class="seccion" aria-labelledby="titulo-ruta">
+    <h2 id="titulo-ruta" class="seccion__titulo">Etapas de la ruta</h2>
+    <div class="ruta">
+      <figure class="ruta__mapa">
+        <img
+          class="ruta__imagen"
+          src="assets/img/mapa-ruta.svg"
+          alt="Mapa esquemático de la ruta circular: sale de Segovia y pasa por San Ildefonso, el Puerto de Navacerrada, Rascafría y Pedraza antes de volver a Segovia"
+          width="480"
+          height="360"
+        />
+        <figcaption class="ruta__pie">Mapa orientativo del recorrido (no a escala).</figcaption>
+      </figure>
+
+      <ol class="ruta__etapas">
+        @for (etapa of etapas; track etapa.numero) {
+          <li>
+            <article class="etapa" [class.etapa--regularidad]="etapa.tipo === 'Regularidad'">
+              <span class="etapa__numero">{{ etapa.numero }}</span>
+              <div class="etapa__info">
+                <h3 class="etapa__tramo">{{ etapa.tramo }}</h3>
+                <p class="etapa__datos">{{ etapa.distancia }} km · {{ etapa.tipo }}</p>
+              </div>
+            </article>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+</div>

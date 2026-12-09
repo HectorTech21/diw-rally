@@ -39,6 +39,7 @@ h2,
 h3,
 h4 {
   font-family: $fuente-titulos;
+  font-variant-numeric: lining-nums; // números a la misma altura
   line-height: 1.2;
   color: $color-verde-oscuro;
 }

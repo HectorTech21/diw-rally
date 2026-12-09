@@ -1,2 +1,130 @@
 @use 'variables' as *;
 @use 'mixins' as *;
+
+// Bloque cronograma: línea de tiempo vertical
+.cronograma {
+  padding: 0;
+  list-style: none;
+  border-left: 3px solid $color-cuero-claro;
+
+  @include desde($bp-tablet) {
+    margin-left: $espacio-m;
+  }
+
+  &__punto {
+    display: flex;
+    flex-direction: column;
+    gap: $espacio-xs;
+    position: relative;
+    padding: 0 0 $espacio-l $espacio-l;
+
+    // Punto sobre la línea
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0.4rem;
+      left: -0.6rem;
+      width: 1rem;
+      height: 1rem;
+      background-color: $color-verde;
+      border: 3px solid $color-cromo;
+      border-radius: 50%;
+    }
+
+    @include desde($bp-tablet) {
+      flex-direction: row;
+      gap: $espacio-l;
+    }
+  }
+
+  &__hora {
+    min-width: 4rem;
+    font-family: $fuente-titulos;
+    font-variant-numeric: lining-nums;
+    font-size: $texto-l;
+    font-weight: 700;
+    color: $color-burdeos;
+  }
+
+  &__actividad {
+    font-size: $texto-l;
+  }
+
+  &__detalle {
+    color: $color-tinta-suave;
+  }
+}
+
+// Bloque ruta: mapa y lista de etapas
+.ruta {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $espacio-l;
+
+  @include desde($bp-tablet) {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  &__imagen {
+    width: 100%;
+    border: 4px solid $color-cromo;
+    border-radius: $radio-grande;
+    box-shadow: $sombra;
+  }
+
+  &__pie {
+    margin-top: $espacio-xs;
+    font-size: $texto-s;
+    font-style: italic;
+    color: $color-tinta-suave;
+  }
+
+  &__etapas {
+    display: flex;
+    flex-direction: column;
+    gap: $espacio-m;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+// Bloque etapa: tarjeta de cada tramo
+.etapa {
+  display: flex;
+  align-items: center;
+  gap: $espacio-m;
+  padding: $espacio-m;
+  background-color: $color-papel;
+  border-left: 5px solid $color-cuero;
+  border-radius: $radio;
+  box-shadow: $sombra;
+
+  &--regularidad {
+    border-left-color: $color-burdeos;
+  }
+
+  &__numero {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    font-family: $fuente-titulos;
+    font-variant-numeric: lining-nums;
+    font-weight: 700;
+    color: $color-blanco;
+    background-color: $color-verde;
+    border-radius: 50%;
+  }
+
+  &__tramo {
+    font-size: $texto-m;
+  }
+
+  &__datos {
+    font-size: $texto-s;
+    color: $color-tinta-suave;
+  }
+}

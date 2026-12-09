@@ -39,6 +39,7 @@
     right: $espacio-s;
     padding: $espacio-xs $espacio-s;
     font-family: $fuente-titulos;
+    font-variant-numeric: lining-nums;
     font-weight: 700;
     color: $color-blanco;
     background-color: $color-burdeos;
@@ -84,5 +85,11 @@
   &__piloto {
     font-size: $texto-s;
     color: $color-tinta-suave;
+  }
+
+  // Empuja el botón al final para que todas las tarjetas queden alineadas
+  &__enlace {
+    align-self: flex-start;
+    margin-top: auto;
   }
 }

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300">
+  <!-- Cielo al atardecer -->
+  <rect width="480" height="300" fill="#f5efe3"/>
+  <circle cx="370" cy="90" r="45" fill="#c19a6b"/>
+  <!-- Montañas -->
+  <path d="M0 200 L90 110 L160 170 L250 90 L340 165 L410 120 L480 170 L480 300 L0 300 Z" fill="#2f6b4f"/>
+  <path d="M0 230 L120 170 L220 215 L330 175 L480 225 L480 300 L0 300 Z" fill="#004225"/>
+  <!-- Arcos del acueducto -->
+  <g fill="#8b5a2b">
+    <rect x="20" y="150" width="150" height="12"/>
+    <rect x="25" y="162" width="10" height="70"/>
+    <rect x="60" y="162" width="10" height="70"/>
+    <rect x="95" y="162" width="10" height="70"/>
+    <rect x="130" y="162" width="10" height="70"/>
+    <rect x="160" y="162" width="10" height="70"/>
+  </g>
+  <!-- Carretera -->
+  <path d="M0 265 Q240 225 480 255 L480 300 L0 300 Z" fill="#6e757b"/>
+  <path d="M0 280 Q240 245 480 272" fill="none" stroke="#f5efe3" stroke-width="3" stroke-dasharray="18 14"/>
+  <!-- Coche clásico -->
+  <path d="M250 250 L255 232 L285 228 L298 212 L345 212 L358 228 L392 232 L396 250 Z" fill="#6d1a2a"/>
+  <path d="M303 216 L340 216 L350 228 L295 228 Z" fill="#c0c4c8"/>
+  <rect x="252" y="242" width="144" height="3" fill="#c0c4c8"/>
+  <circle cx="280" cy="252" r="12" fill="#1e1b18"/>
+  <circle cx="280" cy="252" r="5" fill="#c0c4c8"/>
+  <circle cx="368" cy="252" r="12" fill="#1e1b18"/>
+  <circle cx="368" cy="252" r="5" fill="#c0c4c8"/>
+</svg>

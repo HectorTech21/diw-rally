@@ -19,5 +19,12 @@
       <li class="tarjeta__dato">{{ vehiculo().pais }}</li>
     </ul>
     <p class="tarjeta__piloto">Piloto: {{ vehiculo().piloto }}</p>
+    <a
+      class="tarjeta__enlace boton boton--pequeno"
+      [routerLink]="['/catalogo', vehiculo().id]"
+      [attr.aria-label]="'Ver ficha técnica del ' + vehiculo().marca + ' ' + vehiculo().modelo"
+    >
+      Ver ficha técnica
+    </a>
   </div>
 </article>

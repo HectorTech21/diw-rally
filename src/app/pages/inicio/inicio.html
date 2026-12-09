@@ -1,4 +1,72 @@
-<section class="pagina">
-  <h1 class="pagina__titulo">Inicio</h1>
-  <p class="pagina__intro">Bienvenidos al I Rally &amp; Concentración Histórica Classic Motor.</p>
+<!-- Banner principal del evento -->
+<section class="banner">
+  <div class="banner__contenedor">
+    <div class="banner__texto">
+      <p class="banner__antetitulo">Classic Motor Club presenta</p>
+      <h1 class="banner__titulo">I Rally &amp; Concentración Histórica Classic Motor</h1>
+      <p class="banner__lema">
+        Una jornada de regularidad por las carreteras de la sierra de Segovia a bordo de los clásicos
+        más elegantes.
+      </p>
+      <ul class="banner__datos">
+        <li class="banner__dato"><strong>Fecha:</strong> sábado 24 de abril de 2027</li>
+        <li class="banner__dato"><strong>Salida:</strong> Plaza del Azoguejo, Segovia</li>
+        <li class="banner__dato"><strong>Recorrido:</strong> 151 km en 5 etapas</li>
+      </ul>
+      <div class="banner__acciones">
+        <a class="boton boton--burdeos" routerLink="/inscripcion">Inscribe tu clásico</a>
+        <a class="boton boton--claro" routerLink="/itinerario">Ver itinerario</a>
+      </div>
+    </div>
+    <img
+      class="banner__imagen"
+      src="assets/img/banner.svg"
+      alt="Ilustración de un coche clásico burdeos circulando por una carretera de montaña junto a los arcos de un acueducto"
+      width="480"
+      height="300"
+    />
+  </div>
 </section>
+
+<div class="pagina">
+  <!-- Vehículos destacados -->
+  <section class="seccion" aria-labelledby="titulo-destacados">
+    <h2 id="titulo-destacados" class="seccion__titulo">Vehículos destacados</h2>
+    <ul class="destacados">
+      @for (vehiculo of destacados; track vehiculo.id) {
+        <li class="destacados__elemento">
+          <app-tarjeta-vehiculo [vehiculo]="vehiculo" />
+        </li>
+      }
+    </ul>
+    <a class="boton boton--contorno" routerLink="/catalogo">Ver todos los vehículos</a>
+  </section>
+
+  <!-- Mapa con el punto de encuentro -->
+  <section class="seccion" aria-labelledby="titulo-mapa">
+    <h2 id="titulo-mapa" class="seccion__titulo">Punto de encuentro</h2>
+    <div class="encuentro">
+      <article class="encuentro__info">
+        <h3 class="encuentro__titulo">Plaza del Azoguejo, Segovia</h3>
+        <p>
+          Junto al Acueducto. La recepción de participantes y las verificaciones técnicas empiezan a
+          las <strong>8:00</strong>. La salida del primer vehículo será a las <strong>9:30</strong>.
+        </p>
+        <p>El público puede ver los coches expuestos en la plaza durante toda la mañana.</p>
+        <a
+          class="encuentro__enlace"
+          href="https://www.openstreetmap.org/?mlat=40.9479&mlon=-4.1176#map=17/40.9479/-4.1176"
+          target="_blank"
+          rel="noopener"
+          >Abrir el mapa en una pestaña nueva</a
+        >
+      </article>
+      <iframe
+        class="encuentro__mapa"
+        title="Mapa de OpenStreetMap con la Plaza del Azoguejo de Segovia, punto de encuentro del rally"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=-4.1236%2C40.9449%2C-4.1116%2C40.9509&layer=mapnik&marker=40.9479%2C-4.1176"
+        loading="lazy"
+      ></iframe>
+    </div>
+  </section>
+</div>
