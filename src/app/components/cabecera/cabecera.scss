@@ -1,0 +1,134 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Bloque cabecera
+.cabecera {
+  background-color: $color-verde;
+  color: $color-blanco;
+
+  &__contenedor {
+    @include contenedor;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $espacio-s;
+    padding-top: $espacio-s;
+    padding-bottom: $espacio-s;
+  }
+
+  &__marca {
+    display: flex;
+    align-items: center;
+    gap: $espacio-s;
+    color: $color-blanco;
+    text-decoration: none;
+
+    &:hover {
+      color: $color-cromo;
+    }
+  }
+
+  &__logo {
+    width: 40px;
+    height: 40px;
+
+    @include desde($bp-tablet) {
+      width: 48px;
+      height: 48px;
+    }
+  }
+
+  &__nombre {
+    display: flex;
+    flex-direction: column;
+    font-family: $fuente-titulos;
+    font-size: $texto-m;
+    line-height: 1.2;
+
+    @include desde($bp-movil) {
+      font-size: $texto-l;
+    }
+  }
+
+  &__subtitulo {
+    font-family: $fuente-texto;
+    font-size: $texto-xs;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $color-cuero-claro;
+  }
+
+  &__boton-menu {
+    padding: $espacio-xs $espacio-m;
+    font-family: $fuente-texto;
+    font-size: $texto-s;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: $color-blanco;
+    background-color: transparent;
+    border: 2px solid $color-cromo;
+    border-radius: $radio;
+    cursor: pointer;
+
+    &:hover {
+      background-color: $color-verde-oscuro;
+    }
+
+    // En tablet y escritorio el menú siempre se ve
+    @include desde($bp-tablet) {
+      display: none;
+    }
+  }
+
+  &__filete {
+    @include filete-cromo;
+  }
+}
+
+// Bloque menu (navegación principal)
+.menu {
+  display: none;
+  width: 100%;
+
+  &--abierto {
+    display: block;
+  }
+
+  @include desde($bp-tablet) {
+    display: block;
+    width: auto;
+  }
+
+  &__lista {
+    display: flex;
+    flex-direction: column;
+    gap: $espacio-xs;
+    padding: $espacio-s 0;
+    list-style: none;
+
+    @include desde($bp-tablet) {
+      flex-direction: row;
+      gap: $espacio-s;
+      padding: 0;
+    }
+  }
+
+  &__enlace {
+    display: block;
+    padding: $espacio-s;
+    font-weight: 700;
+    color: $color-blanco;
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+
+    &:hover {
+      color: $color-cromo;
+      border-bottom-color: $color-cuero-claro;
+    }
+
+    &--activo {
+      border-bottom-color: $color-cromo;
+    }
+  }
+}

@@ -1,0 +1,57 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Bloque pie
+.pie {
+  color: $color-crema;
+  background-color: $color-tinta;
+
+  &__filete {
+    @include filete-cromo;
+  }
+
+  &__contenedor {
+    @include contenedor;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $espacio-l;
+    padding-top: $espacio-xl;
+    padding-bottom: $espacio-xl;
+
+    @include desde($bp-tablet) {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+  }
+
+  &__titulo {
+    margin-bottom: $espacio-s;
+    font-size: $texto-l;
+    color: $color-cuero-claro;
+  }
+
+  &__texto {
+    font-size: $texto-s;
+    font-style: normal;
+  }
+
+  &__lista {
+    padding: 0;
+    list-style: none;
+    font-size: $texto-s;
+  }
+
+  &__enlace {
+    color: $color-cromo;
+
+    &:hover {
+      color: $color-blanco;
+    }
+  }
+
+  &__copy {
+    padding: $espacio-m;
+    font-size: $texto-xs;
+    text-align: center;
+    border-top: 1px solid $color-tinta-suave;
+  }
+}

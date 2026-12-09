@@ -1,0 +1,51 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Bloque pagina: estructura común de todas las secciones
+.pagina {
+  @include contenedor;
+  padding-top: $espacio-xl;
+  padding-bottom: $espacio-xxl;
+
+  @include desde($bp-escritorio) {
+    padding-top: $espacio-xxl;
+  }
+
+  &__titulo {
+    margin-bottom: $espacio-s;
+  }
+
+  &__intro {
+    max-width: 60ch;
+    margin-bottom: $espacio-xl;
+    font-size: $texto-l;
+    color: $color-tinta-suave;
+  }
+}
+
+// Bloque seccion: apartados dentro de una página
+.seccion {
+  margin-bottom: $espacio-xxl;
+
+  &__titulo {
+    margin-bottom: $espacio-m;
+    padding-bottom: $espacio-s;
+    border-bottom: 2px solid $color-cuero-claro;
+  }
+}
+
+// Enlace para saltar directamente al contenido con teclado
+.saltar {
+  position: absolute;
+  top: -100px;
+  left: $espacio-m;
+  z-index: 10;
+  padding: $espacio-s $espacio-m;
+  color: $color-blanco;
+  background-color: $color-burdeos;
+
+  &:focus {
+    top: $espacio-m;
+    color: $color-blanco;
+  }
+}

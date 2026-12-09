@@ -1,0 +1,89 @@
+<header class="cabecera">
+  <div class="cabecera__contenedor">
+    <a class="cabecera__marca" routerLink="/" (click)="cerrarMenu()">
+      <img
+        class="cabecera__logo"
+        src="assets/img/logo.svg"
+        alt="Emblema de Classic Motor Club: un volante clásico"
+        width="48"
+        height="48"
+      />
+      <span class="cabecera__nombre">
+        I Rally Classic Motor
+        <span class="cabecera__subtitulo">Concentración Histórica</span>
+      </span>
+    </a>
+
+    <button
+      class="cabecera__boton-menu"
+      type="button"
+      aria-controls="menu-principal"
+      [attr.aria-expanded]="menuAbierto()"
+      (click)="alternarMenu()"
+    >
+      {{ menuAbierto() ? 'Cerrar' : 'Menú' }}
+    </button>
+
+    <nav
+      id="menu-principal"
+      class="menu"
+      [class.menu--abierto]="menuAbierto()"
+      aria-label="Menú principal"
+    >
+      <ul class="menu__lista">
+        <li>
+          <a
+            class="menu__enlace"
+            routerLink="/"
+            routerLinkActive="menu__enlace--activo"
+            [routerLinkActiveOptions]="{ exact: true }"
+            ariaCurrentWhenActive="page"
+            (click)="cerrarMenu()"
+            >Inicio</a
+          >
+        </li>
+        <li>
+          <a
+            class="menu__enlace"
+            routerLink="/catalogo"
+            routerLinkActive="menu__enlace--activo"
+            ariaCurrentWhenActive="page"
+            (click)="cerrarMenu()"
+            >Catálogo</a
+          >
+        </li>
+        <li>
+          <a
+            class="menu__enlace"
+            routerLink="/itinerario"
+            routerLinkActive="menu__enlace--activo"
+            ariaCurrentWhenActive="page"
+            (click)="cerrarMenu()"
+            >Itinerario</a
+          >
+        </li>
+        <li>
+          <a
+            class="menu__enlace"
+            routerLink="/inscripcion"
+            routerLinkActive="menu__enlace--activo"
+            ariaCurrentWhenActive="page"
+            (click)="cerrarMenu()"
+            >Inscripción</a
+          >
+        </li>
+        <li>
+          <a
+            class="menu__enlace"
+            routerLink="/guia-estilo"
+            routerLinkActive="menu__enlace--activo"
+            ariaCurrentWhenActive="page"
+            (click)="cerrarMenu()"
+            >Guía de estilo</a
+          >
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <div class="cabecera__filete"></div>
+</header>
