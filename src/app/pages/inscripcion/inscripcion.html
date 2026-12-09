@@ -1,4 +1,326 @@
 <section class="pagina">
   <h1 class="pagina__titulo">Inscripción</h1>
-  <p class="pagina__intro">Inscribe tu vehículo clásico en el rally.</p>
+  <p class="pagina__intro">
+    Rellena tus datos y los de tu vehículo. Solo se admiten automóviles fabricados hasta
+    {{ anioMaximo }}. Los campos con <span class="campo__obligatorio">*</span> son obligatorios.
+  </p>
+
+  @if (enviado()) {
+    <!-- Mensaje de inscripción correcta -->
+    <div class="inscripcion">
+      <div class="aviso" role="status">
+        <h2 class="aviso__titulo">¡Inscripción recibida, {{ nombreInscrito() }}!</h2>
+        <p>Te enviaremos un correo con el dorsal asignado y el libro de ruta antes del rally.</p>
+      </div>
+      <div class="inscripcion__acciones">
+        <button type="button" class="boton" (click)="nuevaInscripcion()">Hacer otra inscripción</button>
+      </div>
+    </div>
+  } @else {
+    <form class="inscripcion" [formGroup]="formulario" (ngSubmit)="enviar()">
+      @if (intentoEnviar() && formulario.invalid) {
+        <div class="aviso aviso--error" role="alert">
+          <h2 class="aviso__titulo">Revisa el formulario</h2>
+          <p>Hay campos sin rellenar o con datos incorrectos. Están marcados en rojo.</p>
+        </div>
+      }
+
+      <!-- Datos del participante -->
+      <fieldset class="inscripcion__grupo">
+        <legend class="inscripcion__leyenda">Datos del participante</legend>
+
+        <div class="inscripcion__campos">
+          <div class="campo">
+            <label class="campo__etiqueta" for="nombre">
+              Nombre <span class="campo__obligatorio" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="nombre"
+              class="campo__control"
+              [class.campo__control--error]="campoInvalido('nombre')"
+              type="text"
+              formControlName="nombre"
+              autocomplete="given-name"
+              [attr.aria-invalid]="campoInvalido('nombre')"
+              [attr.aria-describedby]="campoInvalido('nombre') ? 'error-nombre' : null"
+            />
+            @if (campoInvalido('nombre')) {
+              <p id="error-nombre" class="campo__error">
+                @if (tieneError('nombre', 'required')) {
+                  El nombre es obligatorio.
+                } @else {
+                  El nombre debe tener al menos 2 letras.
+                }
+              </p>
+            }
+          </div>
+
+          <div class="campo">
+            <label class="campo__etiqueta" for="apellidos">
+              Apellidos <span class="campo__obligatorio" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="apellidos"
+              class="campo__control"
+              [class.campo__control--error]="campoInvalido('apellidos')"
+              type="text"
+              formControlName="apellidos"
+              autocomplete="family-name"
+              [attr.aria-invalid]="campoInvalido('apellidos')"
+              [attr.aria-describedby]="campoInvalido('apellidos') ? 'error-apellidos' : null"
+            />
+            @if (campoInvalido('apellidos')) {
+              <p id="error-apellidos" class="campo__error">
+                @if (tieneError('apellidos', 'required')) {
+                  Los apellidos son obligatorios.
+                } @else {
+                  Los apellidos deben tener al menos 2 letras.
+                }
+              </p>
+            }
+          </div>
+
+          <div class="campo">
+            <label class="campo__etiqueta" for="dni">
+              DNI <span class="campo__obligatorio" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="dni"
+              class="campo__control"
+              [class.campo__control--error]="campoInvalido('dni')"
+              type="text"
+              formControlName="dni"
+              [attr.aria-describedby]="campoInvalido('dni') ? 'ayuda-dni error-dni' : 'ayuda-dni'"
+              [attr.aria-invalid]="campoInvalido('dni')"
+            />
+            <p id="ayuda-dni" class="campo__ayuda">8 números y una letra. Ej.: 12345678A</p>
+            @if (campoInvalido('dni')) {
+              <p id="error-dni" class="campo__error">
+                @if (tieneError('dni', 'required')) {
+                  El DNI es obligatorio.
+                } @else {
+                  El formato del DNI no es válido.
+                }
+              </p>
+            }
+          </div>
+
+          <div class="campo">
+            <label class="campo__etiqueta" for="email">
+              Correo electrónico <span class="campo__obligatorio" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="email"
+              class="campo__control"
+              [class.campo__control--error]="campoInvalido('email')"
+              type="email"
+              formControlName="email"
+              autocomplete="email"
+              [attr.aria-invalid]="campoInvalido('email')"
+              [attr.aria-describedby]="campoInvalido('email') ? 'error-email' : null"
+            />
+            @if (campoInvalido('email')) {
+              <p id="error-email" class="campo__error">
+                @if (tieneError('email', 'required')) {
+                  El correo es obligatorio.
+                } @else {
+                  Escribe un correo válido, por ejemplo nombre&#64;correo.es
+                }
+              </p>
+            }
+          </div>
+
+          <div class="campo">
+            <label class="campo__etiqueta" for="telefono">
+              Teléfono <span class="campo__obligatorio" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="telefono"
+              class="campo__control"
+              [class.campo__control--error]="campoInvalido('telefono')"
+              type="tel"
+              formControlName="telefono"
+              autocomplete="tel"
+              [attr.aria-describedby]="campoInvalido('telefono') ? 'ayuda-telefono error-telefono' : 'ayuda-telefono'"
+              [attr.aria-invalid]="campoInvalido('telefono')"
+            />
+            <p id="ayuda-telefono" class="campo__ayuda">9 cifras, sin espacios.</p>
+            @if (campoInvalido('telefono')) {
+              <p id="error-telefono" class="campo__error">
+                @if (tieneError('telefono', 'required')) {
+                  El teléfono es obligatorio.
+                } @else {
+                  El teléfono debe tener 9 cifras y empezar por 6, 7, 8 o 9.
+                }
+              </p>
+            }
+          </div>
+
+          <div class="campo">
+            <label class="campo__etiqueta" for="copiloto">Copiloto (opcional)</label>
+            <input id="copiloto" class="campo__control" type="text" formControlName="copiloto" />
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Datos del vehículo -->
+      <fieldset class="inscripcion__grupo">
+        <legend class="inscripcion__leyenda">Datos del vehículo</legend>
+
+        <div class="inscripcion__campos">
+          <div class="campo">
+            <label class="campo__etiqueta" for="marca">
+              Marca <span class="campo__obligatorio" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="marca"
+              class="campo__control"
+              [class.campo__control--error]="campoInvalido('marca')"
+              type="text"
+              formControlName="marca"
+              [attr.aria-invalid]="campoInvalido('marca')"
+              [attr.aria-describedby]="campoInvalido('marca') ? 'error-marca' : null"
+            />
+            @if (campoInvalido('marca')) {
+              <p id="error-marca" class="campo__error">La marca es obligatoria.</p>
+            }
+          </div>
+
+          <div class="campo">
+            <label class="campo__etiqueta" for="modelo">
+              Modelo <span class="campo__obligatorio" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="modelo"
+              class="campo__control"
+              [class.campo__control--error]="campoInvalido('modelo')"
+              type="text"
+              formControlName="modelo"
+              [attr.aria-invalid]="campoInvalido('modelo')"
+              [attr.aria-describedby]="campoInvalido('modelo') ? 'error-modelo' : null"
+            />
+            @if (campoInvalido('modelo')) {
+              <p id="error-modelo" class="campo__error">El modelo es obligatorio.</p>
+            }
+          </div>
+
+          <div class="campo">
+            <label class="campo__etiqueta" for="anio">
+              Año de fabricación <span class="campo__obligatorio" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="anio"
+              class="campo__control"
+              [class.campo__control--error]="campoInvalido('anio')"
+              type="number"
+              formControlName="anio"
+              min="1900"
+              [max]="anioMaximo"
+              [attr.aria-invalid]="campoInvalido('anio')"
+              [attr.aria-describedby]="campoInvalido('anio') ? 'error-anio' : null"
+            />
+            @if (campoInvalido('anio')) {
+              <p id="error-anio" class="campo__error">
+                @if (tieneError('anio', 'required')) {
+                  El año es obligatorio.
+                } @else {
+                  El año debe estar entre 1900 y {{ anioMaximo }}.
+                }
+              </p>
+            }
+          </div>
+
+          <div class="campo">
+            <label class="campo__etiqueta" for="categoria">
+              Categoría <span class="campo__obligatorio" aria-hidden="true">*</span>
+            </label>
+            <select
+              id="categoria"
+              class="campo__control"
+              [class.campo__control--error]="campoInvalido('categoria')"
+              formControlName="categoria"
+              [attr.aria-invalid]="campoInvalido('categoria')"
+              [attr.aria-describedby]="campoInvalido('categoria') ? 'error-categoria' : null"
+            >
+              <option value="">Elige una categoría</option>
+              @for (categoria of categorias; track categoria) {
+                <option [value]="categoria">{{ categoria }}</option>
+              }
+            </select>
+            @if (campoInvalido('categoria')) {
+              <p id="error-categoria" class="campo__error">Elige una categoría.</p>
+            }
+          </div>
+
+          <div class="campo">
+            <label class="campo__etiqueta" for="matricula">
+              Matrícula <span class="campo__obligatorio" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="matricula"
+              class="campo__control"
+              [class.campo__control--error]="campoInvalido('matricula')"
+              type="text"
+              formControlName="matricula"
+              [attr.aria-invalid]="campoInvalido('matricula')"
+              [attr.aria-describedby]="campoInvalido('matricula') ? 'error-matricula' : null"
+            />
+            @if (campoInvalido('matricula')) {
+              <p id="error-matricula" class="campo__error">
+                @if (tieneError('matricula', 'required')) {
+                  La matrícula es obligatoria.
+                } @else {
+                  La matrícula debe tener al menos 4 caracteres.
+                }
+              </p>
+            }
+          </div>
+
+          <div class="campo inscripcion__ancho">
+            <label class="campo__etiqueta" for="comentarios">Historia del vehículo (opcional)</label>
+            <textarea
+              id="comentarios"
+              class="campo__control"
+              [class.campo__control--error]="campoInvalido('comentarios')"
+              formControlName="comentarios"
+              rows="4"
+              [attr.aria-describedby]="campoInvalido('comentarios') ? 'ayuda-comentarios error-comentarios' : 'ayuda-comentarios'"
+              [attr.aria-invalid]="campoInvalido('comentarios')"
+            ></textarea>
+            <p id="ayuda-comentarios" class="campo__ayuda">
+              {{ formulario.value.comentarios?.length ?? 0 }} / 300 caracteres
+            </p>
+            @if (campoInvalido('comentarios')) {
+              <p id="error-comentarios" class="campo__error">El texto no puede superar los 300 caracteres.</p>
+            }
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Aceptar el reglamento -->
+      <div class="campo">
+        <div class="casilla">
+          <input
+            id="reglamento"
+            class="casilla__control"
+            type="checkbox"
+            formControlName="reglamento"
+            [attr.aria-invalid]="campoInvalido('reglamento')"
+            [attr.aria-describedby]="campoInvalido('reglamento') ? 'error-reglamento' : null"
+          />
+          <label for="reglamento">
+            He leído y acepto el reglamento del rally <span class="campo__obligatorio" aria-hidden="true">*</span>
+          </label>
+        </div>
+        @if (campoInvalido('reglamento')) {
+          <p id="error-reglamento" class="campo__error">Debes aceptar el reglamento para inscribirte.</p>
+        }
+      </div>
+
+      <div class="inscripcion__acciones">
+        <button type="submit" class="boton boton--burdeos">Enviar inscripción</button>
+        <button type="button" class="boton boton--contorno" (click)="borrar()">Borrar datos</button>
+      </div>
+    </form>
+  }
 </section>

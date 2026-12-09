@@ -1,0 +1,86 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Bloque campo: etiqueta + control + mensajes
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: $espacio-xs;
+
+  &__etiqueta {
+    font-weight: 700;
+    color: $color-verde-oscuro;
+  }
+
+  &__obligatorio {
+    color: $color-burdeos;
+  }
+
+  &__control {
+    width: 100%;
+    padding: $espacio-s;
+    font-family: $fuente-texto;
+    font-size: $texto-m;
+    color: $color-tinta;
+    background-color: $color-blanco;
+    border: 2px solid $color-cromo-oscuro;
+    border-radius: $radio;
+    transition: border-color $transicion;
+
+    &:hover {
+      border-color: $color-cuero;
+    }
+
+    &:focus-visible {
+      border-color: $color-verde;
+    }
+
+    &--error {
+      border-color: $color-error;
+      background-color: $color-error-fondo;
+    }
+  }
+
+  &__ayuda {
+    font-size: $texto-s;
+    color: $color-tinta-suave;
+  }
+
+  &__error {
+    font-size: $texto-s;
+    font-weight: 700;
+    color: $color-error;
+  }
+}
+
+// Bloque casilla: checkbox con su texto
+.casilla {
+  display: flex;
+  align-items: flex-start;
+  gap: $espacio-s;
+
+  &__control {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.2rem;
+    accent-color: $color-verde;
+  }
+}
+
+// Bloque aviso: mensajes de éxito o error del formulario
+.aviso {
+  padding: $espacio-m;
+  border-left: 5px solid $color-verde;
+  border-radius: $radio;
+  background-color: $color-exito-fondo;
+
+  &--error {
+    border-left-color: $color-error;
+    background-color: $color-error-fondo;
+  }
+
+  &__titulo {
+    margin-bottom: $espacio-xs;
+    font-size: $texto-l;
+  }
+}

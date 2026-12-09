@@ -1,2 +1,53 @@
 @use 'variables' as *;
 @use 'mixins' as *;
+
+// Bloque inscripcion: estructura del formulario
+.inscripcion {
+  display: flex;
+  flex-direction: column;
+  gap: $espacio-xl;
+  max-width: 900px;
+
+  &__grupo {
+    margin: 0;
+    padding: $espacio-m;
+    background-color: $color-papel;
+    border: 1px solid $color-cuero-claro;
+    border-radius: $radio-grande;
+    box-shadow: $sombra;
+
+    @include desde($bp-tablet) {
+      padding: $espacio-l $espacio-xl $espacio-xl;
+    }
+  }
+
+  &__leyenda {
+    padding: 0 $espacio-s;
+    font-family: $fuente-titulos;
+    font-size: $texto-xl;
+    color: $color-burdeos;
+  }
+
+  &__campos {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $espacio-l;
+
+    @include desde($bp-tablet) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  // Campo que ocupa las dos columnas
+  &__ancho {
+    @include desde($bp-tablet) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $espacio-m;
+  }
+}
