@@ -1,2 +1,114 @@
 @use 'variables' as *;
 @use 'mixins' as *;
+
+// Bloque filtro
+.filtro {
+  display: flex;
+  flex-direction: column;
+  gap: $espacio-m;
+  margin-bottom: $espacio-xl;
+  padding: $espacio-m;
+  background-color: $color-papel;
+  border-left: 5px solid $color-verde;
+  border-radius: $radio;
+  box-shadow: $sombra;
+
+  @include desde($bp-tablet) {
+    padding: $espacio-l;
+  }
+
+  &__campo {
+    display: flex;
+    flex-direction: column;
+    gap: $espacio-xs;
+  }
+
+  &__etiqueta {
+    font-weight: 700;
+    color: $color-verde-oscuro;
+  }
+
+  &__input {
+    padding: $espacio-s;
+    font-family: $fuente-texto;
+    font-size: $texto-m;
+    border: 2px solid $color-cromo-oscuro;
+    border-radius: $radio;
+
+    &:focus-visible {
+      border-color: $color-verde;
+    }
+  }
+
+  &__grupo {
+    margin: 0;
+    padding: 0;
+    border: none;
+  }
+
+  &__opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $espacio-s;
+    margin-top: $espacio-xs;
+  }
+
+  &__opcion {
+    padding: $espacio-xs $espacio-m;
+    font-family: $fuente-texto;
+    font-size: $texto-s;
+    color: $color-verde-oscuro;
+    background-color: $color-blanco;
+    border: 2px solid $color-cuero-claro;
+    border-radius: 999px;
+    cursor: pointer;
+
+    &:hover {
+      border-color: $color-verde;
+    }
+
+    &--activa {
+      color: $color-blanco;
+      background-color: $color-verde;
+      border-color: $color-verde;
+    }
+  }
+
+  &__pie {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $espacio-s;
+  }
+
+  &__resultado {
+    font-weight: 700;
+    color: $color-burdeos;
+  }
+}
+
+// Bloque catalogo: rejilla de tarjetas
+.catalogo {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $espacio-l;
+  padding: 0;
+  list-style: none;
+
+  @include desde($bp-tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include desde($bp-escritorio) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  &__vacio {
+    padding: $espacio-xl;
+    text-align: center;
+    background-color: $color-papel;
+    border: 2px dashed $color-cuero-claro;
+    border-radius: $radio;
+  }
+}

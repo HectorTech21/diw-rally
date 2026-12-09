@@ -1,0 +1,254 @@
+[
+  {
+    "id": 1,
+    "dorsal": 1,
+    "marca": "Bentley",
+    "modelo": "4½ Litre",
+    "anio": 1929,
+    "categoria": "Preguerra",
+    "potencia": 130,
+    "cilindrada": 4398,
+    "pais": "Reino Unido",
+    "color": "Verde British Racing",
+    "piloto": "Fernando Salgado",
+    "imagen": "assets/img/coches/preguerra.svg",
+    "descripcion": "Gran turismo británico de los años veinte, famoso por su robustez en las carreras de resistencia.",
+    "historial": [
+      "Restaurado en 1998 conservando el motor original.",
+      "Participó en la concentración de clásicos de Goodwood en 2015.",
+      "Propiedad de la misma familia desde 1972."
+    ],
+    "destacado": true
+  },
+  {
+    "id": 2,
+    "dorsal": 2,
+    "marca": "Ford",
+    "modelo": "Model A Roadster",
+    "anio": 1930,
+    "categoria": "Preguerra",
+    "potencia": 40,
+    "cilindrada": 3285,
+    "pais": "Estados Unidos",
+    "color": "Negro",
+    "piloto": "Lucía Ortega",
+    "imagen": "assets/img/coches/preguerra.svg",
+    "descripcion": "Sucesor del popular Model T, sencillo y fiable, ideal para recorridos de regularidad tranquilos.",
+    "historial": [
+      "Importado a España en 1931 por un médico de Valladolid.",
+      "Recuperado de un pajar en 2004 y restaurado durante cinco años.",
+      "Ganador del premio a la mejor restauración en 2012."
+    ],
+    "destacado": false
+  },
+  {
+    "id": 3,
+    "dorsal": 7,
+    "marca": "MG",
+    "modelo": "TC Midget",
+    "anio": 1947,
+    "categoria": "Deportivo",
+    "potencia": 54,
+    "cilindrada": 1250,
+    "pais": "Reino Unido",
+    "color": "Rojo",
+    "piloto": "Javier Montes",
+    "imagen": "assets/img/coches/deportivo.svg",
+    "descripcion": "Pequeño descapotable de posguerra que hizo popular el deportivo británico en todo el mundo.",
+    "historial": [
+      "Unidad con matrícula histórica española desde 1960.",
+      "Motor reconstruido en 2018 con piezas de época.",
+      "Habitual en rallies de regularidad de Castilla y León."
+    ],
+    "destacado": false
+  },
+  {
+    "id": 4,
+    "dorsal": 12,
+    "marca": "Jaguar",
+    "modelo": "XK120",
+    "anio": 1951,
+    "categoria": "Deportivo",
+    "potencia": 160,
+    "cilindrada": 3442,
+    "pais": "Reino Unido",
+    "color": "Crema",
+    "piloto": "Elena Rivas",
+    "imagen": "assets/img/coches/deportivo.svg",
+    "descripcion": "Deportivo de líneas suaves cuyo nombre venía de su velocidad máxima: 120 millas por hora.",
+    "historial": [
+      "Primer propietario: un piloto aficionado de Barcelona.",
+      "Pintura original restaurada en 2010.",
+      "Segundo puesto en el Rally Clásico de Montaña de 2019."
+    ],
+    "destacado": true
+  },
+  {
+    "id": 5,
+    "dorsal": 15,
+    "marca": "Mercedes-Benz",
+    "modelo": "300 SL",
+    "anio": 1955,
+    "categoria": "Gran Turismo",
+    "potencia": 215,
+    "cilindrada": 2996,
+    "pais": "Alemania",
+    "color": "Plata",
+    "piloto": "Andrés Valcárcel",
+    "imagen": "assets/img/coches/gran-turismo.svg",
+    "descripcion": "Icono de los años cincuenta con sus puertas de ala de gaviota e inyección directa de combustible.",
+    "historial": [
+      "Uno de los pocos ejemplares matriculados en España en los años cincuenta.",
+      "Revisión completa del chasis tubular en 2016.",
+      "Expuesto en el Salón del Automóvil Clásico de Madrid."
+    ],
+    "destacado": true
+  },
+  {
+    "id": 6,
+    "dorsal": 18,
+    "marca": "Porsche",
+    "modelo": "356 A",
+    "anio": 1957,
+    "categoria": "Deportivo",
+    "potencia": 60,
+    "cilindrada": 1582,
+    "pais": "Alemania",
+    "color": "Azul claro",
+    "piloto": "Marta Peñalver",
+    "imagen": "assets/img/coches/deportivo.svg",
+    "descripcion": "El primer modelo de serie de la marca, ligero, ágil y con el motor colocado detrás.",
+    "historial": [
+      "Llegó a España desde Suiza en 1985.",
+      "Conserva la tapicería de cuero original.",
+      "Participante en cinco ediciones de rallies de regularidad."
+    ],
+    "destacado": false
+  },
+  {
+    "id": 7,
+    "dorsal": 21,
+    "marca": "Austin-Healey",
+    "modelo": "3000 Mk I",
+    "anio": 1960,
+    "categoria": "Rally",
+    "potencia": 124,
+    "cilindrada": 2912,
+    "pais": "Reino Unido",
+    "color": "Verde British Racing",
+    "piloto": "Diego Arranz",
+    "imagen": "assets/img/coches/rally.svg",
+    "descripcion": "Roadster de seis cilindros muy usado en los rallies europeos de los años sesenta.",
+    "historial": [
+      "Preparado para rallies con faros auxiliares de época.",
+      "Restauración mecánica completa en 2014.",
+      "Vencedor de la categoría Rally en una concentración de Segovia."
+    ],
+    "destacado": false
+  },
+  {
+    "id": 8,
+    "dorsal": 24,
+    "marca": "Jaguar",
+    "modelo": "E-Type Series 1",
+    "anio": 1962,
+    "categoria": "Gran Turismo",
+    "potencia": 265,
+    "cilindrada": 3781,
+    "pais": "Reino Unido",
+    "color": "Burdeos",
+    "piloto": "Carmen Ibáñez",
+    "imagen": "assets/img/coches/gran-turismo.svg",
+    "descripcion": "Considerado uno de los coches más bonitos de la historia, con capó largo y prestaciones de carreras.",
+    "historial": [
+      "Coupé con caja de cambios original de cuatro marchas.",
+      "Restaurado en un taller especializado de Inglaterra en 2008.",
+      "Premio de elegancia en la concentración de clásicos de 2021."
+    ],
+    "destacado": true
+  },
+  {
+    "id": 9,
+    "dorsal": 30,
+    "marca": "SEAT",
+    "modelo": "600 D",
+    "anio": 1964,
+    "categoria": "Berlina",
+    "potencia": 25,
+    "cilindrada": 767,
+    "pais": "España",
+    "color": "Beige",
+    "piloto": "Antonio Lozano",
+    "imagen": "assets/img/coches/berlina.svg",
+    "descripcion": "El coche que motorizó a las familias españolas. Pequeño, económico y lleno de recuerdos.",
+    "historial": [
+      "Comprado nuevo en un concesionario de Zaragoza.",
+      "Siempre en manos de la misma familia.",
+      "Conserva la documentación y el libro de mantenimiento originales."
+    ],
+    "destacado": false
+  },
+  {
+    "id": 10,
+    "dorsal": 33,
+    "marca": "Mini",
+    "modelo": "Cooper S",
+    "anio": 1965,
+    "categoria": "Rally",
+    "potencia": 76,
+    "cilindrada": 1275,
+    "pais": "Reino Unido",
+    "color": "Rojo con techo blanco",
+    "piloto": "Sara Domínguez",
+    "imagen": "assets/img/coches/rally.svg",
+    "descripcion": "Pequeño pero muy rápido en curvas, se hizo famoso ganando rallies de montaña.",
+    "historial": [
+      "Réplica de la decoración de rally de los años sesenta.",
+      "Motor y suspensión revisados en 2020.",
+      "Mejor tiempo de regularidad en la edición de prueba del club."
+    ],
+    "destacado": false
+  },
+  {
+    "id": 11,
+    "dorsal": 37,
+    "marca": "Citroën",
+    "modelo": "DS 21",
+    "anio": 1968,
+    "categoria": "Berlina",
+    "potencia": 109,
+    "cilindrada": 2175,
+    "pais": "Francia",
+    "color": "Negro",
+    "piloto": "Pablo Herrero",
+    "imagen": "assets/img/coches/berlina.svg",
+    "descripcion": "Berlina adelantada a su tiempo gracias a su suspensión hidroneumática y su diseño aerodinámico.",
+    "historial": [
+      "Usado como coche oficial de un ayuntamiento hasta 1980.",
+      "Sistema hidráulico renovado en 2017.",
+      "Participa cada año en la ruta de clásicos franceses."
+    ],
+    "destacado": false
+  },
+  {
+    "id": 12,
+    "dorsal": 42,
+    "marca": "Lancia",
+    "modelo": "Fulvia Coupé HF",
+    "anio": 1969,
+    "categoria": "Rally",
+    "potencia": 115,
+    "cilindrada": 1584,
+    "pais": "Italia",
+    "color": "Rojo",
+    "piloto": "Irene Calvo",
+    "imagen": "assets/img/coches/rally.svg",
+    "descripcion": "Coupé italiano de tracción delantera con un largo palmarés en los rallies internacionales.",
+    "historial": [
+      "Versión HF con carrocería aligerada.",
+      "Restaurado en Turín en 2011.",
+      "Tercer clasificado en un rally de regularidad nacional en 2022."
+    ],
+    "destacado": true
+  }
+]

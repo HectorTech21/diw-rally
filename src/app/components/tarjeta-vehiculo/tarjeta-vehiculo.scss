@@ -1,0 +1,88 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// El componente ocupa toda la celda de la rejilla
+:host {
+  display: block;
+  height: 100%;
+}
+
+// Bloque tarjeta
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background-color: $color-papel;
+  border: 1px solid $color-cuero-claro;
+  border-radius: $radio-grande;
+  box-shadow: $sombra;
+  transition: box-shadow $transicion, transform $transicion;
+
+  &:hover {
+    box-shadow: $sombra-fuerte;
+    transform: translateY(-3px);
+  }
+
+  &__imagen-caja {
+    position: relative;
+    border-bottom: 3px solid $color-cromo;
+  }
+
+  &__imagen {
+    width: 100%;
+  }
+
+  &__dorsal {
+    position: absolute;
+    top: $espacio-s;
+    right: $espacio-s;
+    padding: $espacio-xs $espacio-s;
+    font-family: $fuente-titulos;
+    font-weight: 700;
+    color: $color-blanco;
+    background-color: $color-burdeos;
+    border-radius: $radio;
+  }
+
+  &__cuerpo {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: $espacio-s;
+    padding: $espacio-m;
+  }
+
+  &__categoria {
+    font-size: $texto-xs;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: $color-cuero;
+  }
+
+  &__titulo {
+    font-size: $texto-l;
+  }
+
+  &__datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $espacio-xs;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__dato {
+    padding: 0 $espacio-s;
+    font-size: $texto-s;
+    background-color: $color-crema;
+    border: 1px solid $color-cromo;
+    border-radius: $radio;
+  }
+
+  &__piloto {
+    font-size: $texto-s;
+    color: $color-tinta-suave;
+  }
+}

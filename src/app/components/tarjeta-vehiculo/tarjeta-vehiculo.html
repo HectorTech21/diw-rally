@@ -1,0 +1,23 @@
+<article class="tarjeta">
+  <div class="tarjeta__imagen-caja">
+    <img
+      class="tarjeta__imagen"
+      [src]="vehiculo().imagen"
+      [alt]="'Ilustración de un ' + vehiculo().marca + ' ' + vehiculo().modelo + ' de ' + vehiculo().anio"
+      width="320"
+      height="200"
+    />
+    <span class="tarjeta__dorsal">Nº {{ vehiculo().dorsal }}</span>
+  </div>
+
+  <div class="tarjeta__cuerpo">
+    <p class="tarjeta__categoria">{{ vehiculo().categoria }}</p>
+    <h3 class="tarjeta__titulo">{{ vehiculo().marca }} {{ vehiculo().modelo }}</h3>
+    <ul class="tarjeta__datos">
+      <li class="tarjeta__dato">{{ vehiculo().anio }}</li>
+      <li class="tarjeta__dato">{{ vehiculo().potencia }} CV</li>
+      <li class="tarjeta__dato">{{ vehiculo().pais }}</li>
+    </ul>
+    <p class="tarjeta__piloto">Piloto: {{ vehiculo().piloto }}</p>
+  </div>
+</article>
