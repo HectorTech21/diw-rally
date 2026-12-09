@@ -1,4 +1,220 @@
-<section class="pagina">
+<div class="pagina">
   <h1 class="pagina__titulo">Guía de estilo</h1>
-  <p class="pagina__intro">Tokens de diseño y componentes base de la web.</p>
-</section>
+  <p class="pagina__intro">
+    Tokens de diseño y componentes base de la web, mostrados en vivo. Todos los valores salen de
+    <code>_variables.scss</code>.
+  </p>
+
+  <!-- 1. Paleta de colores -->
+  <section class="seccion" aria-labelledby="guia-colores">
+    <h2 id="guia-colores" class="seccion__titulo">Paleta cromática</h2>
+    <ul class="paleta">
+      @for (color of colores; track color.variable) {
+        <li class="muestra">
+          <span class="muestra__color muestra__color--{{ color.clase }}"></span>
+          <span class="muestra__nombre">{{ color.nombre }}</span>
+          <code class="muestra__codigo">{{ color.variable }}</code>
+          <code class="muestra__codigo">{{ color.hex }}</code>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <!-- 2. Tipografía -->
+  <section class="seccion" aria-labelledby="guia-tipografia">
+    <h2 id="guia-tipografia" class="seccion__titulo">Jerarquía tipográfica</h2>
+    <div class="tipos">
+      <article class="tipos__fuente">
+        <h3 class="tipos__nombre">Playfair Display</h3>
+        <p class="tipos__uso"><code>$fuente-titulos</code> · títulos y cifras destacadas</p>
+        <p class="tipos__alfabeto tipos__alfabeto--titulos">Aa Bb Cc 1929 · Gran Turismo</p>
+      </article>
+      <article class="tipos__fuente">
+        <h3 class="tipos__nombre">Lato</h3>
+        <p class="tipos__uso"><code>$fuente-texto</code> · texto, menús, botones y formularios</p>
+        <p class="tipos__alfabeto">Aa Bb Cc 1929 · Gran Turismo</p>
+      </article>
+    </div>
+
+    <ul class="escala">
+      <li class="escala__fila">
+        <span class="escala__etiqueta">h1 · $texto-titular</span>
+        <span class="escala__ejemplo escala__ejemplo--h1">Rally Classic Motor</span>
+      </li>
+      <li class="escala__fila">
+        <span class="escala__etiqueta">h2 · $texto-xxl</span>
+        <span class="escala__ejemplo escala__ejemplo--h2">Vehículos destacados</span>
+      </li>
+      <li class="escala__fila">
+        <span class="escala__etiqueta">h3 · $texto-l</span>
+        <span class="escala__ejemplo escala__ejemplo--h3">Ficha técnica</span>
+      </li>
+      <li class="escala__fila">
+        <span class="escala__etiqueta">Párrafo · $texto-m</span>
+        <span class="escala__ejemplo">Una jornada de regularidad por la sierra de Segovia.</span>
+      </li>
+      <li class="escala__fila">
+        <span class="escala__etiqueta">Texto pequeño · $texto-s</span>
+        <span class="escala__ejemplo escala__ejemplo--pequeno">Piloto: Elena Rivas</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 3. Espaciados -->
+  <section class="seccion" aria-labelledby="guia-espacios">
+    <h2 id="guia-espacios" class="seccion__titulo">Espaciados</h2>
+    <ul class="espacios">
+      @for (espacio of espacios; track espacio.variable) {
+        <li class="espacios__fila">
+          <code class="espacios__nombre">{{ espacio.variable }} ({{ espacio.valor }})</code>
+          <span class="espacios__barra espacios__barra--{{ espacio.clase }}"></span>
+        </li>
+      }
+    </ul>
+    <p class="guia-nota">
+      Puntos de ruptura (mobile-first): <code>$bp-movil</code> 375px · <code>$bp-tablet</code> 768px ·
+      <code>$bp-escritorio</code> 1440px.
+    </p>
+  </section>
+
+  <!-- 4. Botones -->
+  <section class="seccion" aria-labelledby="guia-botones">
+    <h2 id="guia-botones" class="seccion__titulo">Botones y estados</h2>
+    <p class="guia-nota">
+      Los botones de la primera columna son reales: pasa el ratón, púlsalos o llega a ellos con la
+      tecla Tab. El resto muestran cada estado fijo.
+    </p>
+
+    <div class="estados">
+      <table class="estados__tabla">
+        <caption class="solo-lectores">Variantes de botón en cada estado</caption>
+        <thead>
+          <tr>
+            <th class="estados__celda" scope="col">Variante</th>
+            <th class="estados__celda" scope="col">Normal</th>
+            <th class="estados__celda" scope="col">Hover</th>
+            <th class="estados__celda" scope="col">Activo</th>
+            <th class="estados__celda" scope="col">Foco</th>
+            <th class="estados__celda" scope="col">Desactivado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (variante of variantesBoton; track variante.nombre) {
+            <tr>
+              <th class="estados__celda" scope="row">{{ variante.nombre }}</th>
+              <td class="estados__celda"><button type="button" class="boton {{ variante.clase }}">Inscribirse</button></td>
+              <td class="estados__celda">
+                <button type="button" class="boton {{ variante.clase }} boton--hover">Inscribirse</button>
+              </td>
+              <td class="estados__celda">
+                <button type="button" class="boton {{ variante.clase }} boton--activo">Inscribirse</button>
+              </td>
+              <td class="estados__celda">
+                <button type="button" class="boton {{ variante.clase }} boton--foco">Inscribirse</button>
+              </td>
+              <td class="estados__celda"><button type="button" class="boton {{ variante.clase }}" disabled>Inscribirse</button></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="guia-fila">
+      <button type="button" class="boton boton--pequeno">Pequeño</button>
+      <button type="button" class="boton boton--burdeos boton--pequeno">Pequeño burdeos</button>
+      <a class="boton boton--contorno" routerLink="/guia-estilo" fragment="guia-botones">Enlace con estilo de botón</a>
+    </div>
+    <div class="guia-fila guia-fila--oscura">
+      <button type="button" class="boton boton--claro">Claro (sobre fondo oscuro)</button>
+      <button type="button" class="boton boton--claro boton--hover">Claro hover</button>
+    </div>
+  </section>
+
+  <!-- 5. Componentes base -->
+  <section class="seccion" aria-labelledby="guia-componentes">
+    <h2 id="guia-componentes" class="seccion__titulo">Componentes base</h2>
+
+    <div class="componentes">
+      <article class="componentes__bloque">
+        <h3 class="componentes__titulo">Tarjeta de vehículo</h3>
+        <div class="componentes__tarjeta">
+          <app-tarjeta-vehiculo [vehiculo]="vehiculoEjemplo" />
+        </div>
+      </article>
+
+      <article class="componentes__bloque">
+        <h3 class="componentes__titulo">Campos de formulario</h3>
+        <div class="componentes__formulario">
+          <div class="campo">
+            <label class="campo__etiqueta" for="guia-normal">Campo normal</label>
+            <input id="guia-normal" class="campo__control" type="text" placeholder="Escribe aquí" />
+          </div>
+
+          <div class="campo">
+            <label class="campo__etiqueta" for="guia-ayuda">Campo con ayuda</label>
+            <input
+              id="guia-ayuda"
+              class="campo__control"
+              type="text"
+              aria-describedby="guia-ayuda-texto"
+            />
+            <p id="guia-ayuda-texto" class="campo__ayuda">8 números y una letra.</p>
+          </div>
+
+          <div class="campo">
+            <label class="campo__etiqueta" for="guia-error">
+              Campo con error <span class="campo__obligatorio" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="guia-error"
+              class="campo__control campo__control--error"
+              type="email"
+              value="correo-mal"
+              aria-invalid="true"
+              aria-describedby="guia-error-texto"
+            />
+            <p id="guia-error-texto" class="campo__error">Escribe un correo válido.</p>
+          </div>
+
+          <div class="campo">
+            <label class="campo__etiqueta" for="guia-select">Desplegable</label>
+            <select id="guia-select" class="campo__control">
+              <option>Gran Turismo</option>
+              <option>Rally</option>
+            </select>
+          </div>
+
+          <div class="casilla">
+            <input id="guia-casilla" class="casilla__control" type="checkbox" checked />
+            <label for="guia-casilla">Casilla de verificación</label>
+          </div>
+        </div>
+      </article>
+
+      <article class="componentes__bloque">
+        <h3 class="componentes__titulo">Avisos</h3>
+        <div class="componentes__avisos">
+          <div class="aviso">
+            <p class="aviso__titulo">Aviso de éxito</p>
+            <p>La inscripción se ha enviado correctamente.</p>
+          </div>
+          <div class="aviso aviso--error">
+            <p class="aviso__titulo">Aviso de error</p>
+            <p>Hay campos sin rellenar.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="componentes__bloque">
+        <h3 class="componentes__titulo">Enlaces y foco</h3>
+        <p>
+          Así se ve un <a routerLink="/guia-estilo" fragment="guia-componentes">enlace de texto</a>. Al navegar con la tecla Tab,
+          cualquier elemento enfocado muestra un contorno dorado de 3px (<code>$color-foco</code>)
+          gracias a <code>:focus-visible</code>.
+        </p>
+        <div class="componentes__filete"></div>
+        <p class="guia-nota">Filete cromado decorativo (mixin <code>filete-cromo</code>).</p>
+      </article>
+    </div>
+  </section>
+</div>

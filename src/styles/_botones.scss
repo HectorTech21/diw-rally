@@ -2,6 +2,8 @@
 @use 'mixins' as *;
 
 // Bloque boton (BEM): estilo base y modificadores
+// Los modificadores --hover, --activo y --foco solo sirven para enseñar
+// esos estados fijos en la guía de estilo
 .boton {
   display: inline-block;
   padding: $espacio-s $espacio-l;
@@ -18,17 +20,21 @@
   cursor: pointer;
   transition: background-color $transicion, color $transicion, transform $transicion;
 
-  &:hover {
+  &:hover,
+  &--hover {
     color: $color-blanco;
     background-color: $color-verde-oscuro;
     border-color: $color-verde-oscuro;
   }
 
-  &:active {
+  &:active,
+  &--activo {
     transform: translateY(2px);
+    box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.3);
   }
 
-  &:focus-visible {
+  &:focus-visible,
+  &--foco {
     @include foco;
   }
 
@@ -36,6 +42,7 @@
     color: $color-cromo-oscuro;
     background-color: $color-cromo;
     border-color: $color-cromo;
+    box-shadow: none;
     cursor: not-allowed;
     transform: none;
   }
@@ -44,7 +51,8 @@
     background-color: $color-burdeos;
     border-color: $color-burdeos;
 
-    &:hover {
+    &:hover,
+    &.boton--hover {
       background-color: $color-burdeos-oscuro;
       border-color: $color-burdeos-oscuro;
     }
@@ -54,7 +62,8 @@
     color: $color-verde;
     background-color: transparent;
 
-    &:hover {
+    &:hover,
+    &.boton--hover {
       color: $color-blanco;
       background-color: $color-verde;
     }
@@ -66,7 +75,8 @@
     background-color: $color-crema;
     border-color: $color-crema;
 
-    &:hover {
+    &:hover,
+    &.boton--hover {
       color: $color-verde-oscuro;
       background-color: $color-cromo;
       border-color: $color-cromo;

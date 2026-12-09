@@ -1,2 +1,231 @@
 @use 'variables' as *;
 @use 'mixins' as *;
+
+// Bloque paleta: rejilla de muestras de color
+.paleta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $espacio-m;
+  padding: 0;
+  list-style: none;
+
+  @include desde($bp-tablet) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  @include desde($bp-escritorio) {
+    grid-template-columns: repeat(7, 1fr);
+  }
+}
+
+// Bloque muestra: un color de la paleta
+.muestra {
+  display: flex;
+  flex-direction: column;
+  gap: $espacio-xs;
+  font-size: $texto-s;
+
+  &__color {
+    height: 70px;
+    border: 1px solid $color-cromo-oscuro;
+    border-radius: $radio;
+
+    // Cada modificador usa su variable de _variables.scss
+    &--verde { background-color: $color-verde; }
+    &--verde-oscuro { background-color: $color-verde-oscuro; }
+    &--verde-claro { background-color: $color-verde-claro; }
+    &--burdeos { background-color: $color-burdeos; }
+    &--burdeos-oscuro { background-color: $color-burdeos-oscuro; }
+    &--cuero { background-color: $color-cuero; }
+    &--cuero-claro { background-color: $color-cuero-claro; }
+    &--cromo { background-color: $color-cromo; }
+    &--cromo-oscuro { background-color: $color-cromo-oscuro; }
+    &--crema { background-color: $color-crema; }
+    &--papel { background-color: $color-papel; }
+    &--tinta { background-color: $color-tinta; }
+    &--error { background-color: $color-error; }
+    &--foco { background-color: $color-foco; }
+  }
+
+  &__nombre {
+    font-weight: 700;
+  }
+
+  &__codigo {
+    font-size: $texto-xs;
+    color: $color-tinta-suave;
+  }
+}
+
+// Bloque tipos: muestra de las dos fuentes
+.tipos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $espacio-m;
+  margin-bottom: $espacio-l;
+
+  @include desde($bp-tablet) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  &__fuente {
+    padding: $espacio-m;
+    background-color: $color-papel;
+    border: 1px solid $color-cuero-claro;
+    border-radius: $radio;
+  }
+
+  &__uso {
+    font-size: $texto-s;
+    color: $color-tinta-suave;
+  }
+
+  &__alfabeto {
+    margin-top: $espacio-s;
+    font-size: $texto-xl;
+
+    &--titulos {
+      font-family: $fuente-titulos;
+    }
+  }
+}
+
+// Bloque escala: tamaños de texto
+.escala {
+  padding: 0;
+  list-style: none;
+
+  &__fila {
+    display: flex;
+    flex-direction: column;
+    padding: $espacio-s 0;
+    border-bottom: 1px dashed $color-cuero-claro;
+
+    @include desde($bp-tablet) {
+      flex-direction: row;
+      align-items: baseline;
+      gap: $espacio-l;
+    }
+  }
+
+  &__etiqueta {
+    min-width: 13rem;
+    font-size: $texto-xs;
+    text-transform: uppercase;
+    color: $color-tinta-suave;
+  }
+
+  &__ejemplo {
+    &--h1,
+    &--h2,
+    &--h3 {
+      font-family: $fuente-titulos;
+      font-weight: 700;
+      color: $color-verde-oscuro;
+    }
+
+    &--h1 { font-size: $texto-titular; }
+    &--h2 { font-size: $texto-xxl; }
+    &--h3 { font-size: $texto-l; }
+    &--pequeno { font-size: $texto-s; }
+  }
+}
+
+// Bloque espacios: barras con cada tamaño
+.espacios {
+  margin-bottom: $espacio-m;
+  padding: 0;
+  list-style: none;
+
+  &__fila {
+    display: flex;
+    align-items: center;
+    gap: $espacio-m;
+    padding: $espacio-xs 0;
+  }
+
+  &__nombre {
+    min-width: 11rem;
+    font-size: $texto-s;
+  }
+
+  &__barra {
+    height: 1rem;
+    background-color: $color-burdeos;
+
+    &--xs { width: $espacio-xs; }
+    &--s { width: $espacio-s; }
+    &--m { width: $espacio-m; }
+    &--l { width: $espacio-l; }
+    &--xl { width: $espacio-xl; }
+    &--xxl { width: $espacio-xxl; }
+  }
+}
+
+// Bloque estados: tabla de botones (con scroll horizontal en móvil)
+.estados {
+  margin-bottom: $espacio-l;
+  overflow-x: auto;
+
+  &__tabla {
+    border-collapse: collapse;
+  }
+
+  &__celda {
+    padding: $espacio-s;
+    text-align: left;
+    border-bottom: 1px solid $color-cromo;
+  }
+}
+
+// Bloque guia-fila: fila de ejemplos sueltos
+.guia-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $espacio-m;
+  margin-bottom: $espacio-m;
+  padding: $espacio-m;
+
+  &--oscura {
+    background-color: $color-verde;
+    border-radius: $radio;
+  }
+}
+
+// Bloque guia-nota: texto explicativo
+.guia-nota {
+  font-size: $texto-s;
+  color: $color-tinta-suave;
+}
+
+// Bloque componentes: ejemplos de componentes base
+.componentes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $espacio-xl;
+
+  @include desde($bp-tablet) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  &__titulo {
+    margin-bottom: $espacio-m;
+  }
+
+  &__tarjeta {
+    max-width: 340px;
+  }
+
+  &__formulario,
+  &__avisos {
+    display: flex;
+    flex-direction: column;
+    gap: $espacio-m;
+  }
+
+  &__filete {
+    @include filete-cromo;
+    margin: $espacio-m 0 $espacio-xs;
+  }
+}
