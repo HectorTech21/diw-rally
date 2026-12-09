@@ -1,0 +1,67 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Bloque boton (BEM): estilo base y modificadores
+.boton {
+  display: inline-block;
+  padding: $espacio-s $espacio-l;
+  font-family: $fuente-texto;
+  font-size: $texto-m;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: $color-blanco;
+  background-color: $color-verde;
+  border: 2px solid $color-verde;
+  border-radius: $radio;
+  cursor: pointer;
+  transition: background-color $transicion, color $transicion, transform $transicion;
+
+  &:hover {
+    color: $color-blanco;
+    background-color: $color-verde-oscuro;
+    border-color: $color-verde-oscuro;
+  }
+
+  &:active {
+    transform: translateY(2px);
+  }
+
+  &:focus-visible {
+    @include foco;
+  }
+
+  &:disabled {
+    color: $color-cromo-oscuro;
+    background-color: $color-cromo;
+    border-color: $color-cromo;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  &--burdeos {
+    background-color: $color-burdeos;
+    border-color: $color-burdeos;
+
+    &:hover {
+      background-color: $color-burdeos-oscuro;
+      border-color: $color-burdeos-oscuro;
+    }
+  }
+
+  &--contorno {
+    color: $color-verde;
+    background-color: transparent;
+
+    &:hover {
+      color: $color-blanco;
+      background-color: $color-verde;
+    }
+  }
+
+  &--pequeno {
+    padding: $espacio-xs $espacio-m;
+    font-size: $texto-s;
+  }
+}

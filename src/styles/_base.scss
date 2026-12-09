@@ -1,0 +1,93 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Reset sencillo
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: $fuente-texto;
+  font-size: $texto-m;
+  line-height: 1.6;
+  color: $color-tinta;
+  background-color: $color-crema;
+}
+
+// Jerarquía tipográfica
+h1,
+h2,
+h3,
+h4 {
+  font-family: $fuente-titulos;
+  line-height: 1.2;
+  color: $color-verde-oscuro;
+}
+
+h1 {
+  font-size: $texto-xxl;
+
+  @include desde($bp-tablet) {
+    font-size: $texto-titular;
+  }
+}
+
+h2 {
+  font-size: $texto-xl;
+
+  @include desde($bp-tablet) {
+    font-size: $texto-xxl;
+  }
+}
+
+h3 {
+  font-size: $texto-l;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: $color-burdeos;
+}
+
+a:hover {
+  color: $color-burdeos-oscuro;
+}
+
+// Foco visible en toda la web
+:focus-visible {
+  @include foco;
+}
+
+// Texto solo para lectores de pantalla
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

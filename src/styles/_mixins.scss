@@ -1,0 +1,32 @@
+@use 'variables' as *;
+
+// Media query mobile-first: se aplica desde el ancho indicado
+@mixin desde($ancho) {
+  @media (min-width: $ancho) {
+    @content;
+  }
+}
+
+// Contorno de foco bien visible para navegar con teclado
+@mixin foco {
+  outline: 3px solid $color-foco;
+  outline-offset: 3px;
+}
+
+// Contenedor centrado con ancho máximo
+@mixin contenedor {
+  width: 100%;
+  max-width: $ancho-maximo;
+  margin: 0 auto;
+  padding: 0 $espacio-m;
+
+  @include desde($bp-tablet) {
+    padding: 0 $espacio-xl;
+  }
+}
+
+// Filete cromado decorativo
+@mixin filete-cromo {
+  height: 3px;
+  background: linear-gradient(90deg, $color-cromo-oscuro, $color-cromo, $color-blanco, $color-cromo, $color-cromo-oscuro);
+}
