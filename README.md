@@ -1,59 +1,41 @@
-# DiwRally
+# I Rally & Concentración Histórica Classic Motor
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Web oficial del I Rally & Concentración Histórica Classic Motor, organizado por la asociación Classic Motor Club. Hecha con Angular (Standalone Components) y SCSS propio, sin frameworks CSS.
 
-## Development server
+Secciones:
 
-To start a local development server, run:
+- **Inicio**: banner del evento, vehículos destacados y mapa con el punto de encuentro.
+- **Catálogo**: vehículos participantes con filtro en tiempo real (Signals) y ficha técnica de cada uno.
+- **Itinerario**: programa de la jornada y mapa con las etapas de la ruta.
+- **Inscripción**: formulario de participante y vehículo con validación.
+- **Guía de estilo** (`/guia-estilo`): paleta, tipografía, espaciados, botones y componentes base.
+
+## Cómo arrancarlo
+
+Hace falta tener instalado Node.js.
 
 ```bash
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Después se abre `http://localhost:4200` en el navegador. Si no tienes Angular CLI instalado de forma global, usa `npm start` en lugar de `ng serve`.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Para generar la versión de producción:
 
 ```bash
-ng generate component component-name
+npm run build
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Enlaces
 
-```bash
-ng generate --help
-```
+- Repositorio: (pendiente)
+- Web desplegada: (pendiente)
 
-## Building
+## Uso de herramientas de IA
 
-To build the project run:
 
-```bash
-ng build
-```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Cláusula
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+«El alumno debe ser capaz de explicar y modificar en directo cualquier parte de su código; lo que no sepa explicar no se considerará de su autoría».
