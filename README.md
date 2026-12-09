@@ -29,12 +29,12 @@ npm run build
 
 ## Enlaces
 
-- Repositorio: (pendiente)
-- Web desplegada: (pendiente)
+- Repositorio: https://github.com/HectorTech21/diw-rally
+- Web desplegada: https://diw-rally.vercel.app/
 
 ## Uso de herramientas de IA
 
-
+He usado Claude como apoyo para generar la estructura inicial, los componentes y los estilos a partir del enunciado. He revisado el código, he probado la web en móvil, tablet y escritorio, he comprobado el filtro del catálogo y las validaciones del formulario, y he hecho cambios propios en los datos y los estilos.
 
 ## Cláusula
 
