@@ -18,6 +18,11 @@
     grid-template-columns: 1fr 1fr;
   }
 
+  @include desde($bp-escritorio) {
+    grid-template-columns: 2fr 3fr;
+    gap: $espacio-xl;
+  }
+
   &__cabecera {
     @include desde($bp-tablet) {
       grid-column: 1 / -1;

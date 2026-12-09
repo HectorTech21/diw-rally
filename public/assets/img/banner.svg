@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300">
   <!-- Cielo al atardecer -->
   <rect width="480" height="300" fill="#f5efe3"/>
-  <circle cx="370" cy="90" r="45" fill="#c19a6b"/>
+  <circle cx="370" cy="90" r="45" fill="#c6a274"/>
   <!-- Montañas -->
   <path d="M0 200 L90 110 L160 170 L250 90 L340 165 L410 120 L480 170 L480 300 L0 300 Z" fill="#2f6b4f"/>
   <path d="M0 230 L120 170 L220 215 L330 175 L480 225 L480 300 L0 300 Z" fill="#004225"/>

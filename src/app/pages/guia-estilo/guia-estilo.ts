@@ -24,7 +24,7 @@ export class GuiaEstilo {
     { nombre: 'Burdeos', variable: '$color-burdeos', hex: '#6d1a2a', clase: 'burdeos' },
     { nombre: 'Burdeos oscuro', variable: '$color-burdeos-oscuro', hex: '#4a0f1b', clase: 'burdeos-oscuro' },
     { nombre: 'Cuero', variable: '$color-cuero', hex: '#8b5a2b', clase: 'cuero' },
-    { nombre: 'Cuero claro', variable: '$color-cuero-claro', hex: '#c19a6b', clase: 'cuero-claro' },
+    { nombre: 'Cuero claro', variable: '$color-cuero-claro', hex: '#c6a274', clase: 'cuero-claro' },
     { nombre: 'Cromo', variable: '$color-cromo', hex: '#c0c4c8', clase: 'cromo' },
     { nombre: 'Cromo oscuro', variable: '$color-cromo-oscuro', hex: '#6e757b', clase: 'cromo-oscuro' },
     { nombre: 'Crema (fondo)', variable: '$color-crema', hex: '#f5efe3', clase: 'crema' },

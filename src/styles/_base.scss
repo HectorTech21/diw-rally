@@ -20,8 +20,14 @@ figure {
   margin: 0;
 }
 
+// Mobile-first: letra algo menor en móviles muy pequeños
 html {
+  font-size: 93.75%;
   scroll-behavior: smooth;
+
+  @include desde($bp-movil) {
+    font-size: 100%;
+  }
 }
 
 body {
@@ -49,6 +55,10 @@ h1 {
 
   @include desde($bp-tablet) {
     font-size: $texto-titular;
+  }
+
+  @include desde($bp-escritorio) {
+    font-size: 3.5rem;
   }
 }
 
@@ -81,6 +91,19 @@ a:hover {
 // Foco visible en toda la web
 :focus-visible {
   @include foco;
+}
+
+// Si el usuario pide menos animaciones, se quitan
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
 }
 
 // Texto solo para lectores de pantalla

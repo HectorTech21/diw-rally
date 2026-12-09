@@ -17,6 +17,13 @@
     padding: $espacio-l;
   }
 
+  // En escritorio búsqueda y categorías van en la misma fila
+  @include desde($bp-escritorio) {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    align-items: start;
+  }
+
   &__campo {
     display: flex;
     flex-direction: column;
@@ -51,6 +58,10 @@
     flex-wrap: wrap;
     gap: $espacio-s;
     margin-top: $espacio-xs;
+
+    @include desde($bp-movil) {
+      gap: $espacio-s $espacio-m;
+    }
   }
 
   &__opcion {
@@ -75,6 +86,7 @@
   }
 
   &__pie {
+    grid-column: 1 / -1;
     display: flex;
     flex-wrap: wrap;
     align-items: center;

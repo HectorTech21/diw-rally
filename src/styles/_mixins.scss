@@ -7,10 +7,12 @@
   }
 }
 
-// Contorno de foco bien visible para navegar con teclado
+// Contorno de foco bien visible para navegar con teclado:
+// anillo dorado por fuera y oscuro por dentro, así se ve sobre fondos claros y oscuros
 @mixin foco {
   outline: 3px solid $color-foco;
-  outline-offset: 3px;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px $color-tinta;
 }
 
 // Contenedor centrado con ancho máximo
@@ -22,6 +24,10 @@
 
   @include desde($bp-tablet) {
     padding: 0 $espacio-xl;
+  }
+
+  @include desde($bp-escritorio) {
+    max-width: $ancho-maximo-escritorio;
   }
 }
 

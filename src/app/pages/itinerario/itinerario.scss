@@ -44,6 +44,10 @@
     font-size: $texto-l;
     font-weight: 700;
     color: $color-burdeos;
+
+    @include desde($bp-escritorio) {
+      min-width: 5rem;
+    }
   }
 
   &__actividad {
@@ -64,6 +68,11 @@
   @include desde($bp-tablet) {
     grid-template-columns: 1fr 1fr;
     align-items: start;
+  }
+
+  @include desde($bp-escritorio) {
+    grid-template-columns: 3fr 2fr;
+    gap: $espacio-xl;
   }
 
   &__imagen {

@@ -52,6 +52,10 @@
     flex: 1;
     gap: $espacio-s;
     padding: $espacio-m;
+
+    @include desde($bp-movil) {
+      padding: $espacio-m $espacio-l $espacio-l;
+    }
   }
 
   &__categoria {

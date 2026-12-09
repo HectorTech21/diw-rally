@@ -41,6 +41,10 @@
   &__lema {
     max-width: 55ch;
     font-size: $texto-l;
+
+    @include desde($bp-escritorio) {
+      font-size: $texto-xl;
+    }
   }
 
   &__datos {
@@ -56,8 +60,14 @@
 
   &__acciones {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     gap: $espacio-m;
+
+    // Desde 375px los botones van en fila
+    @include desde($bp-movil) {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
   }
 
   &__imagen {
